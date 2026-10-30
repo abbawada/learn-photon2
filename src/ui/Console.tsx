@@ -174,6 +174,19 @@ function ProblemsView({ onJump }: { onJump(line: number): void }) {
   );
 }
 
+export function RunState() {
+  const r = useRunner();
+  useSimVersion(200);
+  const status =
+    r.state === 'running' ? 'running' : r.state === 'flashing' ? 'flashing' : r.state === 'crashed' ? 'crashed' : r.state === 'error' ? 'error' : 'stopped';
+  return (
+    <span className={`run-state ${status}`} aria-live="polite">
+      <span className="dot" />
+      {status}
+    </span>
+  );
+}
+
 export function Console({ onJump }: { onJump(line: number): void }) {
   const tab = useApp((s) => s.consoleTab);
   const set = useApp((s) => s.set);
@@ -189,8 +202,6 @@ export function Console({ onJump }: { onJump(line: number): void }) {
   useEffect(() => {
     if (errors > 0) set('consoleTab', 'problems');
   }, [errors, set]);
-  const status =
-    r.state === 'running' ? 'running' : r.state === 'flashing' ? 'flashing' : r.state === 'crashed' ? 'crashed' : r.state === 'error' ? 'error' : 'stopped';
   return (
     <div className="console">
       <div className="console-tabs" role="tablist" aria-label="Output">
@@ -200,10 +211,6 @@ export function Console({ onJump }: { onJump(line: number): void }) {
             {t.badge !== undefined && <span className={`badge ${t.id === 'problems' && errors ? 'err' : ''}`}>{t.badge}</span>}
           </button>
         ))}
-        <span className={`run-state ${status}`}>
-          <span className="dot" />
-          {status}
-        </span>
       </div>
       {tab === 'serial' && <SerialView />}
       {tab === 'cloud' && <CloudView />}

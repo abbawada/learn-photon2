@@ -73,12 +73,14 @@ function persist(s: AppState) {
   save({ completed: s.completed, code: s.code, lesson: s.lessonId, showPinChanges: s.showPinChanges, speed: s.speed, boot: s.boot });
 }
 
+const initialLesson = hashLesson() ?? firstLesson;
+
 export const useApp = create<AppState>((set, get) => ({
-  lessonId: hashLesson() ?? firstLesson,
+  lessonId: initialLesson,
   completed: saved.completed,
   code: saved.code,
   tab: 'overview',
-  consoleTab: 'serial',
+  consoleTab: lessonById(initialLesson)?.console ?? 'serial',
   showLabels: true,
   showFlow: true,
   showSchematic: false,

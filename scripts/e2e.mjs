@@ -149,7 +149,8 @@ await page.keyboard.type('\nvoid broken() { delay(5) }');
 await page.click('button.run-btn');
 await sleep(500);
 probs = await page.locator('.problem').allTextContents();
-check('a missing semicolon is reported on its line', probs.some((p) => /line 20/.test(p) && /expected ';'/.test(p)), probs[0]?.slice(0, 120));
+const lastLine = await page.locator('.cm-line').count();
+check('a missing semicolon is reported on its line', probs.some((p) => p.includes(`line ${lastLine}`) && /expected ';'/.test(p)), `${probs[0]?.slice(0, 80)} (typed on line ${lastLine})`);
 await page.getByRole('button', { name: 'Reset code' }).click();
 
 // ---- 7. lesson strip navigation and progress

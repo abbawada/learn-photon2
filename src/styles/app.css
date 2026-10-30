@@ -878,7 +878,6 @@ a {
 }
 
 .run-state {
-  margin-left: auto;
   display: inline-flex;
   align-items: center;
   gap: 6px;
@@ -888,7 +887,7 @@ a {
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--ink-3);
-  padding-right: 4px;
+  padding-right: 6px;
 }
 
 .run-state .dot {
@@ -1713,9 +1712,18 @@ a {
 /* ---------- compact layout (tablet and phone) ---------- */
 
 .app.compact {
-  overflow: auto;
-  height: 100%;
+  height: auto;
+  min-height: 100%;
+  overflow: visible;
+  display: flex;
+  flex-direction: column;
 }
+
+.app.compact .topbar {
+  order: 0;
+}
+
+
 
 body:has(.app.compact) {
   overflow: auto;
@@ -1726,7 +1734,38 @@ body:has(.app.compact) {
 }
 
 .app.compact .sidebar {
+  position: relative;
+  order: 1;
+  width: auto;
+  height: auto;
+  flex-direction: row;
+  padding: 0 12px 4px;
+  background: transparent;
+  border-right: none;
+  backdrop-filter: none;
+}
+
+.app.compact .side-toggle,
+.app.compact .side-foot {
   display: none;
+}
+
+.app.compact .side-items {
+  flex-direction: row;
+  margin: 0;
+  gap: 2px;
+}
+
+.app.compact .stage-layer {
+  order: 2;
+}
+
+.app.compact .lessons {
+  order: 3;
+}
+
+.app.compact .right-col {
+  order: 4;
 }
 
 .app.compact .topbar {
@@ -1813,8 +1852,17 @@ body:has(.app.compact) {
 
 .app.compact .code-card {
   flex: none;
-  height: 78vh;
-  min-height: 460px;
+  height: 82vh;
+  min-height: 480px;
+}
+
+.app.compact .ctab {
+  font-size: 10.5px;
+  padding: 6px 6px 7px;
+}
+
+.app.compact .run-state {
+  display: none;
 }
 
 .app.compact .popover,

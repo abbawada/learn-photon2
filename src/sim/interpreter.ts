@@ -1052,6 +1052,10 @@ class Checker {
         case 'struct':
           break;
         case 'macro':
+          if (item.name === 'SYSTEM_THREAD' && item.args[0]?.k === 'id' && item.args[0].name === 'ENABLED') {
+            this.warnD(item.line, 'System thread is enabled by default starting with Device OS 6.2.0',
+              'SYSTEM_THREAD(ENABLED); is no longer needed. The real compiler shows this same warning; the code still works.');
+          }
           if (!this.ip.builtins.macros[item.name]) {
             this.err(item.line, 1, `'${item.name}' does not name a type`, suggest(item.name, Object.keys(this.ip.builtins.macros)));
           }

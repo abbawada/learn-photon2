@@ -4,9 +4,10 @@ import type { Lesson } from './types';
 import type { Part } from '../sim/circuit';
 import { colX, holeV, TOP, BOARD, BOARD_TOP } from '../scene/layout';
 
+// SYSTEM_THREAD(ENABLED) is left out: it is the default since Device OS 6.2, and the compiler
+// warns that the line is no longer needed.
 const HEADER = `#include "Particle.h"
 SYSTEM_MODE(AUTOMATIC);
-SYSTEM_THREAD(ENABLED);
 SerialLogHandler logHandler(LOG_LEVEL_WARN);
 `;
 
@@ -56,7 +57,7 @@ const meetHotspots = [
   { id: 'pins', label: 'Header pins', at: onBoard(4.5, 0.3, 4.0), card: [120, 95] as [number, number], text: 'Connect your circuits: D pins for digital, A pins for analog, 3V3 and GND for power. Signals are 3.3 V, not 5 V.' },
   { id: 'lipo', label: 'Battery connector', at: onBoard(-5.35, 1.8, -3.2), text: 'Plug in a 3.7 V LiPo battery here. USB charges it; the CHG LED is on while charging.' },
   { id: 'ant', label: 'Antenna', at: onBoard(7.6, 0.2, 1.3), text: 'The built-in chip antenna (and the J1 connector for an external one) carry Wi-Fi and Bluetooth.' },
-  { id: 'breadboard', label: 'Breadboard', at: [9, TOP + 0.3, 3.5] as [number, number, number], text: 'Each short column of 5 holes is connected underneath. The long rails along the edges carry 3.3 V (+) and GND (−).' },
+  { id: 'breadboard', label: 'Breadboard', at: [2.5, TOP + 0.3, 7.0] as [number, number, number], text: 'Each short column of 5 holes is connected underneath. The long rails along the edges carry 3.3 V (+) and GND (−).' },
 ];
 
 export const LESSONS: Lesson[] = [
@@ -84,7 +85,7 @@ export const LESSONS: Lesson[] = [
       { pin: 'GND', to: 'Ground', does: 'Every circuit returns here.' },
     ],
     how: [
-      'The first four lines start every TAC 348 project: include Particle.h, connect to the cloud automatically, run the system on its own thread, and send log messages to the serial monitor.',
+      'The first three lines start every project: include Particle.h, connect to the cloud automatically, and send log messages to the serial monitor. Older templates also say SYSTEM_THREAD(ENABLED); that is the default since Device OS 6.2, so the compiler now warns that it isn’t needed.',
       'setup() runs once when the board starts. pinMode(D7, OUTPUT) lets D7 drive the blue LED.',
       'loop() then repeats forever: HIGH turns the LED on, LOW turns it off, and delay(1000) waits one second in between.',
       'Press Run to flash the code. The status LED blinks magenta while new code arrives, then breathes cyan once the board is back online.',
@@ -616,8 +617,8 @@ void loop() {
       ...buttonParts,
     ],
     hotspots: [
-      { id: 'led1', label: 'LED 1 · D3', at: above('G17', 5.6), live: 'led:led1', text: 'Changes every 300 ms.' },
-      { id: 'led2', label: 'LED 2 · D4', at: above('G20', 5.6), live: 'led:led2', text: 'Changes every 146 ms, on its own timer.' },
+      { id: 'led1', label: 'LED 1 · D3', at: above('G17', 6.9, -0.6), live: 'led:led1', text: 'Changes every 300 ms.' },
+      { id: 'led2', label: 'LED 2 · D4', at: above('G20', 4.6, 0.3), live: 'led:led2', text: 'Changes every 146 ms, on its own timer.' },
       { id: 'btn', label: 'Push button · D2', at: above('E25', 4.6, -1.5), part: 'btn', text: 'Click it while the LEDs blink: every press is counted.' },
     ],
     tunables: [

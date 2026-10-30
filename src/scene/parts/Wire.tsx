@@ -34,7 +34,8 @@ export function Wire({ part }: { part: WirePart }) {
   const curve = useMemo(() => wireCurve(part), [part]);
   const geo = useMemo(() => new THREE.TubeGeometry(curve, Math.max(24, Math.round(curve.getLength() * 3)), 0.21, 10, false), [curve]);
   const length = useMemo(() => curve.getLength(), [curve]);
-  const n = Math.max(3, Math.round(length / 1.6));
+  // dots every 1.6 units at full current; sparser when only a trickle flows (e.g. through the knob)
+  const maxDots = Math.max(3, Math.round(length / 1.6));
   const dots = useRef<THREE.InstancedMesh>(null);
   const phase = useRef(Math.random());
   const tmp = useMemo(() => new THREE.Object3D(), []);
@@ -52,11 +53,16 @@ export function Wire({ part }: { part: WirePart }) {
     const visible = showFlow && Math.abs(amps) > 4e-5;
     inst.visible = visible;
     if (!visible) return;
+    const strength = Math.min(1, Math.abs(amps) / 0.002);
+    const n = Math.max(2, Math.round(maxDots * (0.35 + 0.65 * strength)));
+    inst.count = n;
     const speed = Math.min(14, Math.max(1.6, (Math.abs(amps) / 0.001) * 2.2));
     phase.current = (phase.current + (Math.sign(amps) * speed * dt) / length + 1) % 1;
+    const scale = 0.6 + 0.4 * strength;
     for (let i = 0; i < n; i++) {
       const t = (i / n + phase.current) % 1;
       curve.getPointAt(t, tmp.position);
+      tmp.scale.setScalar(scale);
       tmp.updateMatrix();
       inst.setMatrixAt(i, tmp.matrix);
     }
@@ -70,7 +76,7 @@ export function Wire({ part }: { part: WirePart }) {
       </mesh>
       <mesh geometry={tipGeo} position={[ax, TOP + 0.12, az]} material={M.leg} />
       <mesh geometry={tipGeo} position={[bx, TOP + 0.12, bz]} material={M.leg} />
-      <instancedMesh ref={dots} args={[dotGeo, dotMat, n]} visible={false} />
+      <instancedMesh ref={dots} args={[dotGeo, dotMat, maxDots]} visible={false} />
     </group>
   );
 }

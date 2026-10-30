@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { CodeEditor, EditorHandle, setExec, setProblems } from './CodeEditor';
-import { Console, useProblems } from './Console';
+import { Console, RunState, useProblems } from './Console';
 import { Icon } from './Icons';
 import { sim, useApp } from '../state/store';
 import { lessonById } from '../lessons';
@@ -103,6 +103,7 @@ export function CodePanel() {
           <span className="file mono">src/{lesson.file}</span>
         </div>
         <div className="head-actions">
+          <RunState />
           <button className="icon-btn" title="Reset to the lesson's code" aria-label="Reset code" onClick={() => useApp.getState().resetCode()} disabled={code === lesson.code}>
             <Icon.undo />
           </button>

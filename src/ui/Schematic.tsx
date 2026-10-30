@@ -24,7 +24,7 @@ function pinState(r: Runner, name: string): { text: string; level: 'hi' | 'lo' |
 const Res = ({ x, y, label, vertical }: { x: number; y: number; label: string; vertical?: boolean }) => (
   <g transform={`translate(${x} ${y}) ${vertical ? 'rotate(90)' : ''}`}>
     <path d="M0 0h5l3-6 6 12 6-12 6 12 6-12 3 6h5" fill="none" stroke={INK} strokeWidth="1.6" strokeLinejoin="round" />
-    <text x="20" y={vertical ? 16 : -10} textAnchor="middle" className="sch-label" transform={vertical ? 'rotate(-90 20 16) translate(18 -14)' : undefined}>
+    <text x="20" y={vertical ? 16 : 20} textAnchor="middle" className="sch-label" transform={vertical ? 'rotate(-90 20 16) translate(18 -14)' : undefined}>
       {label}
     </text>
   </g>
