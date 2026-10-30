@@ -1525,6 +1525,10 @@ a {
 }
 
 .hs-float {
+  position: absolute;
+  left: 0;
+  top: 0;
+  transform: translate(-50%, -100%);
   font-family: var(--cond);
   font-weight: 600;
   font-size: 11px;

@@ -33,7 +33,7 @@ export function Flashlight({ parts }: { parts: Part[] }) {
         }),
     [parts],
   );
-  const pos = useRef(new THREE.Vector3(9, HEAD_Y, -13));
+  const pos = useRef(new THREE.Vector3(4, HEAD_Y, -13));
 
   useFrame(() => {
     const g = group.current;

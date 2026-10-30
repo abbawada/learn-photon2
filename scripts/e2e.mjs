@@ -90,7 +90,7 @@ await sleep(900);
 st = await state();
 check('room lights off reads dark', /\(dark\)/.test(st.serial.at(-1) ?? ''), st.serial.at(-1));
 const HEAD = TOP + 8.5;
-const [fx, fy] = await screen(9, HEAD + 2.4, -13);
+const [fx, fy] = await screen(4, HEAD + 2.4, -13);
 await page.mouse.click(fx, fy);
 await sleep(300);
 const flashOn = await page.evaluate(() => window.__lp.sim && document.querySelector('.vc.wide:last-child')?.getAttribute('aria-pressed'));

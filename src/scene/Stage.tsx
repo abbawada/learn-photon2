@@ -211,7 +211,7 @@ function Scene({ lesson, insets }: { lesson: Lesson; insets: Insets }) {
 function FlashlightLabel() {
   const on = useApp((s) => s.flashlight);
   return (
-    <Anchor id="flashlight" at={[9, 17.3, -13]}>
+    <Anchor id="flashlight" at={[4, 17.3, -13]}>
       <div className="hs-float">Flashlight · drag it, click to switch {on ? 'off' : 'on'}</div>
     </Anchor>
   );
