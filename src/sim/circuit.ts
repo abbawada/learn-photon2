@@ -7,8 +7,8 @@ export type Hole = string;
 export type LedColor = 'red' | 'yellow' | 'green' | 'blue' | 'white';
 
 export type Part =
-  | { id: string; type: 'resistor'; ohms: number; a: Hole; b: Hole }
-  | { id: string; type: 'led'; color: LedColor; anode: Hole; cathode: Hole }
+  | { id: string; type: 'resistor'; ohms: number; a: Hole; b: Hole; cycle?: number[] }
+  | { id: string; type: 'led'; color: LedColor; anode: Hole; cathode: Hole; colors?: LedColor[] }
   | { id: string; type: 'rgbled'; r: Hole; common: Hole; g: Hole; b: Hole }
   | { id: string; type: 'button'; a: [Hole, Hole]; b: [Hole, Hole]; color?: string }
   | { id: string; type: 'switch'; common: Hole; left: Hole; right: Hole }
@@ -381,8 +381,9 @@ export class Circuit {
   }
 }
 
+/** Mini CdS photocell: about 180 kΩ in the dark, 16 kΩ in room light, 1 kΩ under a flashlight. */
 export function photoOhms(light: number): number {
-  return Math.pow(10, 6 - 3.3 * clamp01(light));
+  return Math.pow(10, 5.25 - 2.27 * clamp01(light));
 }
 
 export function ledBrightness(amps: number): number {

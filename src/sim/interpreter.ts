@@ -407,12 +407,7 @@ export class Interpreter {
       return cloneRaw(v.v);
     }
     if (t.k === 'obj') return v.v;
-    if (t.k === 'int' && v.t.k === 'float') {
-      const x = Number(v.v);
-      if (x !== Math.trunc(x) && Number.isFinite(x)) {
-        this.warn(line, `${x} is stored in an ${t.name}, so the decimal part is dropped (${Math.trunc(x)})`, 'Declare the variable as float to keep decimals.');
-      }
-    }
+    // float → int truncates silently, exactly like GCC without -Wconversion
     return convert(v, t, line);
   }
 
